@@ -586,29 +586,7 @@ const GenyuTokenModal: React.FC<GenyuTokenModalProps> = ({ isOpen, onClose, toke
     );
 };
 
-interface CoffeeModalProps {
-    isOpen: boolean;
-    onClose: () => void;
-    apiKey: string;
-}
-const CoffeeModal: React.FC<CoffeeModalProps> = ({ isOpen, onClose }) => (
-    <Modal isOpen={isOpen} onClose={onClose} title="Cho @Mrsonic30 1 follow ">
-        <p className="text-gray-400 mb-4 text-center">Nếu bạn thấy những chia sẻ của mình hữu ích!</p>
-        <div className="flex flex-col items-center">
-            <img src="N/a images" alt="QR Code for coffee" className="w-64 h-64 rounded-lg border-2 border-gray-700" />
-            <p className="text-xs text-gray-500 mt-4">Đổi nội dung bong bóng này tùy theo nhu cầu của bạn.</p>
-        </div>
-    </Modal>
-);
 
-interface CoffeeButtonProps {
-    onClick: () => void;
-}
-const CoffeeButton: React.FC<CoffeeButtonProps> = ({ onClick }) => (
-    <button onClick={onClick} className={`fixed bottom-6 right-6 w-16 h-16 rounded-full flex items-center justify-center text-white text-3xl shadow-lg transition-transform hover:scale-110 bg-gradient-to-br ${PRIMARY_GRADIENT}`}>
-        ☕
-    </button>
-);
 
 // --- Character Generator Modal ---
 interface CharacterGeneratorModalProps {
@@ -1818,7 +1796,7 @@ const App: React.FC = () => {
     const [history, setHistory] = useState<{ past: ProjectState[], future: ProjectState[] }>({ past: [], future: [] });
     const [zoom, setZoom] = useState(1);
     const [isApiKeyModalOpen, setApiKeyModalOpen] = useState(false);
-    const [isCoffeeModalOpen, setCoffeeModalOpen] = useState(false);
+
     const [isScriptModalOpen, setScriptModalOpen] = useState(false);
     const [genyuModalOpen, setGenyuModalOpen] = useState(false); // New State
     const [editingCharacterId, setEditingCharacterId] = useState<string | null>(null);
@@ -4300,7 +4278,7 @@ const App: React.FC = () => {
                 )
             }
 
-            <CoffeeButton onClick={() => setCoffeeModalOpen(true)} />
+
 
             <ApiKeyModal
                 isOpen={isApiKeyModalOpen}
@@ -4325,7 +4303,7 @@ const App: React.FC = () => {
                     localStorage.setItem('recaptchaToken', token);
                 }}
             />
-            <CoffeeModal isOpen={isCoffeeModalOpen} onClose={() => setCoffeeModalOpen(false)} apiKey={userApiKey} />
+
             <ScriptGeneratorModal
                 isOpen={isScriptModalOpen}
                 onClose={() => setScriptModalOpen(false)}
